@@ -242,7 +242,8 @@
       <a href="#contact" data-i18n="navContact">
         Kontak
       </a>
-    </nav>
+    <a data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=academy&amp;school=Real%20Estate%20School&amp;lang=ht" target="_blank" rel="noopener noreferrer" style="color:#ffac57;background:#130900;border:1px solid #ff7900;padding:8px;border-radius:8px">AI CENTER ↗</a>
+</nav>
 
     <div
       class="language-switcher"
@@ -444,7 +445,10 @@
 
         </div>
 
-      </div>
+      </div><div data-dmp-panel style="width:100%;min-width:0;grid-column:1/-1;margin:18px auto;max-width:780px;text-align:center;box-sizing:border-box">
+<a data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=academy&amp;school=Real%20Estate%20School&amp;lang=ht" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#130900;color:#ffac57;border:1px solid #ff7900;border-radius:10px;padding:12px;font:bold 16px Arial;text-decoration:none">AI CENTER • PROF AVATAR ↗</a>
+<iframe title="BSS1815 AI — Real Estate School" loading="lazy" referrerpolicy="no-referrer" src="https://bss1815pro-maxdmp.com/ai-center?project=academy&amp;school=Real%20Estate%20School&amp;lang=ht&amp;embed=1" style="display:block;width:100%;height:530px;max-width:100%;margin:12px auto 0;border:1px solid #ff7900;border-radius:15px;box-sizing:border-box;background:#000"></iframe>
+</div>
 
     </section>
 
@@ -1191,5 +1195,21 @@
     aria-live="polite"
   ></div>
 
+<script>
+(()=>{
+ const frame=document.querySelector('[data-dmp-panel] iframe');
+ const links=document.querySelectorAll('a[data-dmp-link]');
+ function syncLanguage(){
+   const lang=document.documentElement.lang.split('-')[0].toLowerCase();
+   if(!['en','ht','fr'].includes(lang))return;
+   for(const el of [...links,frame]){
+     const key=el===frame?'src':'href', url=new URL(el[key]);
+     if(url.searchParams.get('lang')!==lang){url.searchParams.set('lang',lang);el[key]=url.href;}
+   }
+ }
+ syncLanguage();
+ new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
